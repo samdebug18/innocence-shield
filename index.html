@@ -152,7 +152,7 @@
       </article>
     </section>
 
-    <section class="card" style="border-color: rgba(245, 158, 11, 0.45); margin: 36px 0;" aria-label="Important Information Before Purchase">
+    <section id="notice-en" class="card" style="border-color: rgba(245, 158, 11, 0.45); margin: 36px 0;" aria-label="Important Information Before Purchase">
       <h2 style="font-size: 1.25rem; color: var(--gold-light); margin-bottom: 12px;">Important — Please Read Before Buying</h2>
       <ul style="padding-left: 20px; color: var(--muted); font-size: 0.94rem; display: grid; gap: 8px;">
         <li><strong style="color: var(--text);">Single-Device Lifetime License:</strong> Each license key activates <strong>1 Android device for life</strong>. Shared or copied APKs cannot be activated on another device.</li>
@@ -160,6 +160,17 @@
         <li><strong style="color: var(--text);">Zero Data Sent Off-Device:</strong> Innocence Shield collects <strong>zero personal information</strong>, browsing history, calls, audio, camera, or contacts.</li>
         <li><strong style="color: var(--text);">Permissions Needed on Android 10+:</strong> Local DNS VPN (for Ad + Porn DNS), Accessibility Service (for VPN-proof adult blocking &amp; uninstall lock), and optional city-level location (strictly on-device for local prayer times).</li>
         <li><strong style="color: var(--text);">Password-Free Controls:</strong> You can toggle Ad Blocking and individual Prayer Alerts (Fajr, Dhuhr, Asr, Maghrib, Isha) anytime without entering your password—adult content stays blocked 24/7.</li>
+      </ul>
+    </section>
+
+    <section id="notice-ar" dir="rtl" class="card" style="display: none; border-color: rgba(245, 158, 11, 0.45); margin: 36px 0; text-align: right;" aria-label="معلومات مهمة قبل الشراء">
+      <h2 style="font-size: 1.25rem; color: var(--gold-light); margin-bottom: 12px;">مهم — يُرجى القراءة قبل الشراء</h2>
+      <ul style="padding-right: 20px; color: var(--muted); font-size: 0.96rem; display: grid; gap: 10px;">
+        <li><strong style="color: var(--text);">ترخيص مدى الحياة لجهاز واحد فقط:</strong> كل مفتاح تفعيل يعمل على <strong>جهاز أندرويد واحد مدى الحياة</strong>، ولا يمكن تفعيل النسخ المنسوخة أو المُرسلة عبر البلوتوث أو الشير إت على جهاز آخر.</li>
+        <li><strong style="color: var(--text);">كلمة مرور قوية من 20 حرفاً (بدون استرجاع):</strong> عند التثبيت ستقوم بإنشاء كلمة مرور من 20 حرفاً (حروف كبيرة وصغيرة وأرقام ورموز) لقفل الإعدادات ومنع إلغاء التثبيت. احتفظ بها في مكان آمن لأنه لا يمكن استرجاعها (يبقى ضبط المصنع متاحاً للطوارئ).</li>
+        <li><strong style="color: var(--text);">خصوصية 100% بدون إرسال أي بيانات:</strong> التطبيق لا يجمع ولا يرسل أي بيانات شخصية أو سجل تصفح أو مكالمات أو ميكروفون أو كاميرا أو جهات اتصال.</li>
+        <li><strong style="color: var(--text);">الأذونات المطلوبة (أندرويد 10 فأحدث):</strong> VPN محلي لفلترة الإعلانات والمواقع الإباحية، وخدمة إمكانية الوصول (Accessibility) لحجب المواقع الإباحية حتى مع وجود VPN وقفل الإلغاء، والموقع التقريبي الاختياري لحساب مواقيت الصلاة محلياً على جهازك.</li>
+        <li><strong style="color: var(--text);">تحكم بدون كلمة مرور:</strong> يمكنك تشغيل أو إيقاف حجب الإعلانات وتنبيهات الصلوات الخمس (الفجر، الظهر، العصر، المغرب، العشاء) في أي وقت بدون كلمة مرور مع بقاء حجب المواقع الإباحية مفعلاً دائماً.</li>
       </ul>
     </section>
 
@@ -201,20 +212,35 @@
       (function () {
         var egyptCard = document.getElementById('card-egypt');
         var globalCard = document.getElementById('card-global');
-        function showRegion(isEgypt) {
+        var noticeEn = document.getElementById('notice-en');
+        var noticeAr = document.getElementById('notice-ar');
+        var arabicRegions = { EG: 1, SA: 1, AE: 1, KW: 1, QA: 1, BH: 1, OM: 1 };
+
+        function applyRegion(countryCode) {
+          var isEgypt = countryCode === 'EG';
+          var isArabic = !!arabicRegions[countryCode];
           egyptCard.style.display = isEgypt ? 'flex' : 'none';
           globalCard.style.display = isEgypt ? 'none' : 'flex';
+          noticeAr.style.display = isArabic ? 'block' : 'none';
+          noticeEn.style.display = isArabic ? 'none' : 'block';
         }
+
         // Instant local timezone default before network check completes
         var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
-        showRegion(tz === 'Africa/Cairo');
+        if (tz === 'Africa/Cairo') {
+          applyRegion('EG');
+        } else if (/Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat/.test(tz)) {
+          applyRegion('SA');
+        } else {
+          applyRegion('US');
+        }
 
-        // Accurate Cloudflare edge country detection (/cdn-cgi/trace -> loc=EG)
+        // Accurate Cloudflare edge country detection (/cdn-cgi/trace -> loc=XX)
         fetch('/cdn-cgi/trace')
           .then(function (r) { return r.ok ? r.text() : ''; })
           .then(function (txt) {
             var m = txt.match(/loc=([A-Z]{2})/);
-            if (m) showRegion(m[1] === 'EG');
+            if (m) applyRegion(m[1]);
           })
           .catch(function () {});
       })();
