@@ -153,13 +153,13 @@
     </section>
 
     <h2 class="section-title">Get Innocence Shield (1 Device Lifetime License)</h2>
-    <section class="pricing">
-      <div class="price-card featured">
+    <section class="pricing" style="max-width: 520px; margin: 28px auto 40px;">
+      <div id="card-egypt" class="price-card featured" style="display: none;">
         <div>
-          <span class="badge">Egypt Local Payment • 0% Fee</span>
+          <span class="badge">Egypt • InstaPay / Vodafone Cash</span>
           <h3>Egypt Edition</h3>
           <div class="price-tag">20 EGP</div>
-          <p class="price-note">Pay via InstaPay or Vodafone Cash and receive your unique 1-device license key on WhatsApp.</p>
+          <p class="price-note">Send 20 EGP via InstaPay or Vodafone Cash, then send your receipt on WhatsApp to unlock your 1-device download &amp; license key.</p>
           <div class="instapay-box">
             <strong>InstaPay / Vodafone Cash:</strong><br />
             Replace with your InstaPay ID or Wallet Number
@@ -170,18 +170,41 @@
         </a>
       </div>
 
-      <div class="price-card">
+      <div id="card-global" class="price-card featured" style="display: none;">
         <div>
           <span class="badge">Instant Automated Delivery</span>
           <h3>International Edition</h3>
           <div class="price-tag">$2 USD</div>
-          <p class="price-note">Instant APK download + unique 1-device license key delivered automatically by email via Payhip.</p>
+          <p class="price-note">Pay securely by Card or PayPal — instant APK download + unique 1-device license key delivered automatically by email.</p>
         </div>
-        <a class="btn btn-outline" href="https://payhip.com/b/pfMyH" target="_blank" rel="noopener">
-          Buy Now on Payhip ($2)
+        <a class="btn btn-gold" href="https://payhip.com/b/pfMyH" target="_blank" rel="noopener">
+          Pay $2 &amp; Download Now
         </a>
       </div>
     </section>
+
+    <script>
+      (function () {
+        var egyptCard = document.getElementById('card-egypt');
+        var globalCard = document.getElementById('card-global');
+        function showRegion(isEgypt) {
+          egyptCard.style.display = isEgypt ? 'flex' : 'none';
+          globalCard.style.display = isEgypt ? 'none' : 'flex';
+        }
+        // Instant local timezone default before network check completes
+        var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+        showRegion(tz === 'Africa/Cairo');
+
+        // Accurate Cloudflare edge country detection (/cdn-cgi/trace -> loc=EG)
+        fetch('/cdn-cgi/trace')
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (txt) {
+            var m = txt.match(/loc=([A-Z]{2})/);
+            if (m) showRegion(m[1] === 'EG');
+          })
+          .catch(function () {});
+      })();
+    </script>
 
     <h2 class="section-title">How to Install &amp; Setup</h2>
     <img class="hero-img" src="assets/setup-guide.jpg" alt="How to Install and Setup Innocence Shield in 4 Steps" />
