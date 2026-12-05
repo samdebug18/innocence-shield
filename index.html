@@ -5,154 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Innocence Shield — Ad, Porn &amp; Anti-VPN Protection for Android</title>
   <meta name="description" content="Built-in Ad & Porn DNS shield, VPN-proof adult blocker, 20-character hardware-encrypted lock, and worldwide prayer reminders for Android." />
-  <style>
-    :root {
-      --bg: #0B1221;
-      --card: #111C33;
-      --border: #1E2E4F;
-      --gold: #F59E0B;
-      --gold-light: #FDE047;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --green: #22C55E;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    .container { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
-    header { text-align: center; padding: 24px 0 36px; }
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: var(--gold-light);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
-    .subtitle { color: var(--muted); font-size: 1.08rem; max-width: 640px; margin: 0 auto 28px; }
-    .hero-img {
-      width: 100%;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      display: block;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin: 40px 0;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-    }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: var(--text); }
-    .card p { font-size: 0.94rem; color: var(--muted); }
-    .pricing {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-      margin: 40px 0;
-    }
-    .price-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .price-card.featured { border-color: var(--gold); }
-    .price-tag { font-size: 2rem; font-weight: 800; color: var(--gold-light); margin: 10px 0 6px; }
-    .price-note { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
-    .btn {
-      display: inline-block;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 14px 20px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn-gold { background: var(--gold); color: var(--bg); }
-    .btn-outline { background: var(--border); color: var(--text); }
-    .section-title { font-size: 1.5rem; font-weight: 700; margin: 44px 0 18px; text-align: center; }
-    .instapay-box {
-      background: rgba(11, 18, 33, 0.7);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      color: var(--text);
-      margin-bottom: 16px;
-    }
-    footer {
-      margin-top: 56px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    footer a { color: var(--gold-light); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-    .credit { margin-top: 10px; color: #CBD5E1; font-size: 0.82rem; }
-  </style>
+  <link rel="stylesheet" href="site.css" />
+  <script src="site.js" defer></script>
 </head>
 <body>
   <main class="container">
+    <div class="toolbar"><button class="language-toggle" type="button" aria-label="Switch to Arabic" lang="ar" dir="rtl">العربية</button></div>
     <header>
-      <span class="badge">Android Protection • Zero Tracking • 100% On-Device</span>
+      <span class="badge"><span data-en="Android Protection • Zero Tracking • 100% On-Device" data-ar="حماية أندرويد • بدون تتبع • على جهازك بالكامل">Android Protection • Zero Tracking • 100% On-Device</span></span>
       <h1>Innocence Shield</h1>
       <p class="subtitle">
-        Built-in Ad &amp; Porn DNS firewall, VPN-proof adult website blocker, 20-character hardware-encrypted password lock, and worldwide prayer reminders.
+        <span data-en="Built-in Ad &amp; Porn DNS firewall, VPN-proof adult website blocker, 20-character hardware-encrypted password lock, and worldwide prayer reminders." data-ar="فلترة DNS للإعلانات والمواقع الإباحية، وحجب يعمل مع VPN، وقفل بكلمة مرور مشفرة من 20 حرفاً، وتذكيرات بالصلاة حول العالم.">Built-in Ad &amp; Porn DNS firewall, VPN-proof adult website blocker, 20-character hardware-encrypted password lock, and worldwide prayer reminders.</span>
       </p>
       <img class="hero-img" src="assets/cover.jpg" alt="Innocence Shield Product Cover" />
     </header>
 
     <section class="grid" aria-label="Key Features">
       <article class="card">
-        <h3>Built-in Ad &amp; Porn DNS</h3>
-        <p>Blocks adult sites, ads, and trackers automatically while keeping normal browsing at full native speed with near-zero battery drain.</p>
+        <h3><span data-en="Built-in Ad &amp; Porn DNS" data-ar="فلترة DNS للإعلانات والمواقع الإباحية">Built-in Ad &amp; Porn DNS</span></h3>
+        <p><span data-en="Blocks adult sites, ads, and trackers automatically while keeping normal browsing at full native speed with near-zero battery drain." data-ar="يحجب المواقع الإباحية والإعلانات وأدوات التتبع تلقائياً، مع الحفاظ على سرعة التصفح واستهلاك منخفض للبطارية.">Blocks adult sites, ads, and trackers automatically while keeping normal browsing at full native speed with near-zero battery drain.</span></p>
       </article>
       <article class="card">
-        <h3>VPN-Proof Adult Blocker</h3>
-        <p>Blocks adult sites even when using standalone VPNs, in-browser VPNs, or extensions—without blocking legitimate VPN usage.</p>
+        <h3><span data-en="VPN-Proof Adult Blocker" data-ar="حجب المواقع الإباحية حتى مع VPN">VPN-Proof Adult Blocker</span></h3>
+        <p><span data-en="Blocks adult sites even when using standalone VPNs, in-browser VPNs, or extensions—without blocking legitimate VPN usage." data-ar="يحجب المواقع الإباحية حتى عند استخدام VPN مستقل أو داخل المتصفح أو إضافاته، مع السماح بالاستخدام المشروع لـ VPN.">Blocks adult sites even when using standalone VPNs, in-browser VPNs, or extensions—without blocking legitimate VPN usage.</span></p>
       </article>
       <article class="card">
-        <h3>Password-Free Ad Toggle</h3>
-        <p>Turn ad blocking ON or OFF anytime without entering your password—adult content remains blocked 24/7.</p>
+        <h3><span data-en="Password-Free Ad Toggle" data-ar="تحكم في الإعلانات بدون كلمة مرور">Password-Free Ad Toggle</span></h3>
+        <p><span data-en="Turn ad blocking ON or OFF anytime without entering your password—adult content remains blocked 24/7." data-ar="شغّل حجب الإعلانات أو أوقفه دون كلمة مرور، مع استمرار حجب المحتوى الإباحي طوال الوقت.">Turn ad blocking ON or OFF anytime without entering your password—adult content remains blocked 24/7.</span></p>
       </article>
       <article class="card">
-        <h3>20-Char Hardware Lock</h3>
-        <p>PBKDF2 (210k iterations) + Android Keystore AES-256-GCM protects settings and blocks casual uninstalling while leaving Factory Reset open.</p>
+        <h3><span data-en="20-Char Hardware Lock" data-ar="قفل مشفر من 20 حرفاً">20-Char Hardware Lock</span></h3>
+        <p><span data-en="PBKDF2 (210k iterations) + Android Keystore AES-256-GCM protects settings and blocks casual uninstalling while leaving Factory Reset open." data-ar="يحمي PBKDF2 (210 ألف تكرار) وAndroid Keystore AES-256-GCM الإعدادات ويمنع الإزالة العادية، مع بقاء ضبط المصنع متاحاً.">PBKDF2 (210k iterations) + Android Keystore AES-256-GCM protects settings and blocks casual uninstalling while leaving Factory Reset open.</span></p>
       </article>
       <article class="card">
-        <h3>Worldwide Prayer Alerts</h3>
-        <p>Offline city-aware prayer reminders with individual Fajr, Dhuhr, Asr, Maghrib, and Isha toggles—no password required.</p>
+        <h3><span data-en="Worldwide Prayer Alerts" data-ar="تنبيهات الصلاة حول العالم">Worldwide Prayer Alerts</span></h3>
+        <p><span data-en="Offline city-aware prayer reminders with individual Fajr, Dhuhr, Asr, Maghrib, and Isha toggles—no password required." data-ar="تذكيرات بالصلاة حسب المدينة تعمل محلياً، مع تحكم مستقل بالفجر والظهر والعصر والمغرب والعشاء دون كلمة مرور.">Offline city-aware prayer reminders with individual Fajr, Dhuhr, Asr, Maghrib, and Isha toggles—no password required.</span></p>
       </article>
       <article class="card">
-        <h3>100% Private &amp; Offline</h3>
-        <p>Zero analytics, zero telemetry, zero call, microphone, camera, or contacts permissions.</p>
+        <h3><span data-en="100% Private &amp; Offline" data-ar="خصوصية كاملة ومعالجة محلية">100% Private &amp; Offline</span></h3>
+        <p><span data-en="Zero analytics, zero telemetry, zero call, microphone, camera, or contacts permissions." data-ar="بدون تحليلات أو تتبع، وبدون أذونات للمكالمات أو الميكروفون أو الكاميرا أو جهات الاتصال.">Zero analytics, zero telemetry, zero call, microphone, camera, or contacts permissions.</span></p>
       </article>
     </section>
 
-    <section id="notice-en" class="card" style="border-color: rgba(245, 158, 11, 0.45); margin: 36px 0;" aria-label="Important Information Before Purchase">
+    <section id="notice-en" lang="en" dir="ltr" data-language="en" class="card" style="border-color: rgba(245, 158, 11, 0.45); margin: 36px 0;" aria-label="Important Information Before Purchase">
       <h2 style="font-size: 1.25rem; color: var(--gold-light); margin-bottom: 12px;">Important — Please Read Before Buying</h2>
       <ul style="padding-left: 20px; color: var(--muted); font-size: 0.94rem; display: grid; gap: 8px;">
         <li><strong style="color: var(--text);">Single-Device Lifetime License:</strong> Each license key activates <strong>1 Android device for life</strong>. Shared or copied APKs cannot be activated on another device.</li>
@@ -163,7 +58,7 @@
       </ul>
     </section>
 
-    <section id="notice-ar" dir="rtl" class="card" style="display: none; border-color: rgba(245, 158, 11, 0.45); margin: 36px 0; text-align: right;" aria-label="معلومات مهمة قبل الشراء">
+    <section id="notice-ar" lang="ar" dir="rtl" data-language="ar" hidden class="card" style="border-color: rgba(245, 158, 11, 0.45); margin: 36px 0; text-align: right;" aria-label="معلومات مهمة قبل الشراء">
       <h2 style="font-size: 1.25rem; color: var(--gold-light); margin-bottom: 12px;">مهم — يُرجى القراءة قبل الشراء</h2>
       <ul style="padding-right: 20px; color: var(--muted); font-size: 0.96rem; display: grid; gap: 10px;">
         <li><strong style="color: var(--text);">ترخيص مدى الحياة لجهاز واحد فقط:</strong> كل مفتاح تفعيل يعمل على <strong>جهاز أندرويد واحد مدى الحياة</strong>، ولا يمكن تفعيل النسخ المنسوخة أو المُرسلة عبر البلوتوث أو الشير إت على جهاز آخر.</li>
@@ -174,79 +69,50 @@
       </ul>
     </section>
 
-    <h2 class="section-title">Get Innocence Shield (1 Device Lifetime License)</h2>
+    <h2 class="section-title"><span data-en="Get Innocence Shield (1 Device Lifetime License)" data-ar="احصل على Innocence Shield (ترخيص مدى الحياة لجهاز واحد)">Get Innocence Shield (1 Device Lifetime License)</span></h2>
+    <div class="region-picker">
+      <label for="checkout-region"><span data-en="Choose your region and currency" data-ar="اختر المنطقة والعملة">Choose your region and currency</span></label>
+      <select id="checkout-region" name="region">
+        <option value="egypt" lang="ar" dir="rtl">مصر — 20 ج.م</option>
+        <option value="gulf" lang="ar" dir="rtl">الخليج — $2</option>
+        <option value="global" selected lang="en" dir="ltr">Global — $2</option>
+      </select>
+    </div>
+    <noscript><style>#card-egypt[hidden] { display: flex !important; } [data-language="ar"][hidden] { display: block !important; } .region-picker, .toolbar { display: none; }</style><p lang="en" dir="ltr">JavaScript is disabled. Both checkout options and languages are shown below.</p><p lang="ar" dir="rtl">جافاسكريبت معطل. تظهر خيارات الدفع واللغتان أدناه.</p></noscript>
     <section class="pricing" style="max-width: 520px; margin: 28px auto 40px;">
-      <div id="card-egypt" class="price-card featured" style="display: none;">
+      <div id="card-egypt" class="price-card featured" hidden>
         <div>
-          <span class="badge">Egypt • InstaPay / Vodafone Cash</span>
-          <h3>Egypt Edition</h3>
-          <div class="price-tag">20 EGP</div>
-          <p class="price-note">Send 20 EGP via InstaPay or Vodafone Cash, then send your receipt on WhatsApp to unlock your 1-device download &amp; license key.</p>
+          <span class="badge"><span data-en="Egypt • InstaPay / Vodafone Cash" data-ar="مصر • إنستاباي / فودافون كاش">Egypt • InstaPay / Vodafone Cash</span></span>
+          <h3><span data-en="Egypt Edition" data-ar="نسخة مصر">Egypt Edition</span></h3>
+          <div class="price-tag"><span data-en="20 EGP" data-ar="20 ج.م">20 EGP</span></div>
+          <p class="price-note"><span data-en="Send 20 EGP via InstaPay or Vodafone Cash, then send your receipt on WhatsApp to unlock your 1-device download &amp; license key." data-ar="حوّل 20 ج.م عبر إنستاباي أو فودافون كاش، ثم أرسل الإيصال عبر واتساب للحصول على مفتاح ترخيص لجهاز واحد.">Send 20 EGP via InstaPay or Vodafone Cash, then send your receipt on WhatsApp to unlock your 1-device download &amp; license key.</span></p>
           <div class="instapay-box">
-            <strong>InstaPay / Vodafone Cash:</strong><br />
-            Replace with your InstaPay ID or Wallet Number
+            <strong><span data-en="InstaPay / Vodafone Cash:" data-ar="إنستاباي / فودافون كاش:">InstaPay / Vodafone Cash:</span></strong><br />
+            <span data-en="Contact support to confirm payment details before paying." data-ar="تواصل مع الدعم لتأكيد بيانات الدفع قبل التحويل.">Contact support to confirm payment details before paying.</span>
           </div>
         </div>
         <a class="btn btn-gold" href="assets/InnocenceShield.apk" download style="margin-bottom: 10px;">
-          1. Download InnocenceShield.apk
+          <span data-en="1. Download InnocenceShield.apk" data-ar="1. تنزيل InnocenceShield.apk">1. Download InnocenceShield.apk</span>
         </a>
-        <a class="btn btn-outline" href="https://wa.me/20XXXXXXXXXX?text=Hi%2C%20I%20sent%2020%20EGP%20for%20Innocence%20Shield%20(Android)" target="_blank" rel="noopener">
-          2. Send 20 EGP Receipt on WhatsApp for License Key
+        <a class="btn btn-outline" href="https://wa.me/201009178033?text=Hi%2C%20please%20confirm%20the%2020%20EGP%20payment%20details%20for%20Innocence%20Shield." target="_blank" rel="noopener">
+          <span data-en="2. Contact WhatsApp for Payment &amp; License Key" data-ar="2. التواصل عبر واتساب للدفع والحصول على مفتاح الترخيص">2. Contact WhatsApp for Payment &amp; License Key</span>
         </a>
       </div>
 
-      <div id="card-global" class="price-card featured" style="display: none;">
+      <div id="card-global" class="price-card featured">
         <div>
-          <span class="badge">Instant Automated Delivery</span>
-          <h3>International Edition</h3>
-          <div class="price-tag">$2 USD</div>
-          <p class="price-note">Pay securely by Card or PayPal — instant APK download + unique 1-device license key delivered automatically by email.</p>
+          <span class="badge"><span data-en="Instant Automated Delivery" data-ar="تسليم آلي فوري">Instant Automated Delivery</span></span>
+          <h3><span data-en="International Edition" data-ar="النسخة الدولية">International Edition</span></h3>
+          <div class="price-tag"><span data-en="$2 USD" data-ar="2 دولار أمريكي">$2 USD</span></div>
+          <p class="price-note"><span data-en="Pay securely by Card or PayPal — instant APK download + unique 1-device license key delivered automatically by email." data-ar="ادفع بأمان بالبطاقة أو PayPal، ثم احصل فوراً على ملف APK ومفتاح ترخيص لجهاز واحد يُرسل تلقائياً بالبريد الإلكتروني.">Pay securely by Card or PayPal — instant APK download + unique 1-device license key delivered automatically by email.</span></p>
         </div>
         <a class="btn btn-gold" href="https://payhip.com/b/pfMyH" target="_blank" rel="noopener">
-          Pay $2 &amp; Download Now
+          <span data-en="Pay $2 &amp; Download Now" data-ar="ادفع 2 دولار وحمّل الآن">Pay $2 &amp; Download Now</span>
         </a>
       </div>
     </section>
 
-    <script>
-      (function () {
-        var egyptCard = document.getElementById('card-egypt');
-        var globalCard = document.getElementById('card-global');
-        var noticeEn = document.getElementById('notice-en');
-        var noticeAr = document.getElementById('notice-ar');
-        var arabicRegions = { EG: 1, SA: 1, AE: 1, KW: 1, QA: 1, BH: 1, OM: 1 };
-
-        function applyRegion(countryCode) {
-          var isEgypt = countryCode === 'EG';
-          var isArabic = !!arabicRegions[countryCode];
-          egyptCard.style.display = isEgypt ? 'flex' : 'none';
-          globalCard.style.display = isEgypt ? 'none' : 'flex';
-          noticeAr.style.display = isArabic ? 'block' : 'none';
-          noticeEn.style.display = isArabic ? 'none' : 'block';
-        }
-
-        // Instant local timezone default before network check completes
-        var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
-        if (tz === 'Africa/Cairo') {
-          applyRegion('EG');
-        } else if (/Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat/.test(tz)) {
-          applyRegion('SA');
-        } else {
-          applyRegion('US');
-        }
-
-        // Accurate Cloudflare edge country detection (/cdn-cgi/trace -> loc=XX)
-        fetch('/cdn-cgi/trace')
-          .then(function (r) { return r.ok ? r.text() : ''; })
-          .then(function (txt) {
-            var m = txt.match(/loc=([A-Z]{2})/);
-            if (m) applyRegion(m[1]);
-          })
-          .catch(function () {});
-      })();
-    </script>
-
-    <h2 class="section-title">How to Install &amp; Setup</h2>
+    <h2 class="section-title"><span data-en="How to Install &amp; Setup" data-ar="طريقة التثبيت والإعداد">How to Install &amp; Setup</span></h2>
     <img class="hero-img" src="assets/setup-guide.jpg" alt="How to Install and Setup Innocence Shield in 4 Steps" />
 
     <footer>
@@ -256,9 +122,11 @@
         Phone: <a href="tel:+201009178033">+20 100 917 8033 (01009178033)</a><br />
         Email: <a href="mailto:sonicxblue120@gmail.com">sonicxblue120@gmail.com</a>
       </address>
-      <p>
-        <a href="https://gist.github.com/samdebug18/344e290fbe01de7247aba411128c993e" target="_blank" rel="noopener">Privacy Policy</a>
-      </p>
+      <nav class="policy-links" aria-label="Policies / السياسات">
+        <a href="privacy.html"><span data-en="Privacy Policy" data-ar="سياسة الخصوصية">Privacy Policy</span></a>
+        <a href="terms.html"><span data-en="Terms &amp; Conditions" data-ar="الشروط والأحكام">Terms &amp; Conditions</span></a>
+        <a href="refund.html"><span data-en="Refund &amp; Cancellation" data-ar="الاسترداد والإلغاء">Refund &amp; Cancellation</span></a>
+      </nav>
       <p class="credit">Power by Egyptian Muslim</p>
     </footer>
   </main>
